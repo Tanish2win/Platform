@@ -1,0 +1,6 @@
+import { StemPage,ResourceCards,panel } from "@/components/stem-shell";
+import {grades,subjects,sources} from "@/lib/stem/catalog";
+import {notFound} from "next/navigation";
+import Link from "next/link";
+export function generateStaticParams(){return grades.flatMap(g=>subjects.map(s=>({grade:String(g),subject:s.slug})))}
+export default async function Page({params}:{params:Promise<{grade:string;subject:string}>}){const p=await params,g=Number(p.grade),s=subjects.find(x=>x.slug===p.subject);if(!grades.includes(g)||!s)notFound();return <StemPage title={`Class ${g} · ${s.name}`} description="Explore topic areas, official resources and practice exercises. Topic areas are guides, not an exact board syllabus."><div className={panel+" mb-6"}><h2 className="text-xl font-bold">Topic areas</h2><div className="mt-3 flex flex-wrap gap-2">{s.topics.map(t=><span className="rounded-full bg-surface px-3 py-2 text-sm" key={t}>{t}</span>)}</div><div className="mt-5 flex flex-wrap gap-4 text-primary font-semibold"><Link href={`/library?grade=${g}&subject=${s.slug}`}>All updated resources →</Link><Link href="/examinations">Practice tests →</Link><Link href="/youtube">Video lessons →</Link></div></div><ResourceCards resources={sources.filter(r=>r.grades.includes(g)&&r.subjects.includes(s.slug))}/></StemPage>}

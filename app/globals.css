@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Studybelike design tokens: deep indigo + blue, teal accent, light neutral surfaces. */
+:root {
+  --sb-bg: #ffffff;
+  --sb-surface: #f5f6fb;
+  --sb-ink: #161a2e;
+  --sb-muted: #5b6178;
+  --sb-border: #e1e4ef;
+  --sb-navy: #1e1b4b;
+  --sb-primary: #3730a3;
+  --sb-primary-hover: #2e2785;
+  --sb-blue: #2563eb;
+  --sb-accent: #0f766e;
+  --sb-danger: #b42318;
+  --sb-success: #166534;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sb-bg: #0e1020;
+    --sb-surface: #161933;
+    --sb-ink: #eceefa;
+    --sb-muted: #a3a9c6;
+    --sb-border: #2a2f52;
+    --sb-navy: #c7c9f5;
+    --sb-primary: #6366f1;
+    --sb-primary-hover: #818cf8;
+    --sb-blue: #60a5fa;
+    --sb-accent: #2dd4bf;
+    --sb-danger: #f97066;
+    --sb-success: #4ade80;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--sb-bg);
+  --color-surface: var(--sb-surface);
+  --color-ink: var(--sb-ink);
+  --color-muted: var(--sb-muted);
+  --color-line: var(--sb-border);
+  --color-navy: var(--sb-navy);
+  --color-primary: var(--sb-primary);
+  --color-primary-hover: var(--sb-primary-hover);
+  --color-brand-blue: var(--sb-blue);
+  --color-accent: var(--sb-accent);
+  --color-danger: var(--sb-danger);
+  --color-success: var(--sb-success);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body { background: var(--sb-bg); color: var(--sb-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--sb-blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
